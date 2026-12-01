@@ -11,8 +11,6 @@ from pydantic import (
     model_validator,
 )
 
-from .common import SchemaBase, validar_fecha_con_zona_horaria, normalizar_correo
-
 
 # Corresponde a NUMERIC(10, 8) del DDL.
 # Se permiten hasta 2 dígitos enteros y 8 decimales.
@@ -40,6 +38,11 @@ AmountValue = Annotated[
 ]
 
 
+class SchemaBase(BaseModel):
+    model_config = ConfigDict(
+        extra="forbid",
+        str_strip_whitespace=True,
+    )
 
 
 # -------------------------------------------------------------------

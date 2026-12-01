@@ -9,8 +9,6 @@ from pydantic import (
     field_validator,
 )
 
-from .common import SchemaBase, validar_fecha_con_zona_horaria, normalizar_correo
-
 
 OrigenDatos = Literal[
     "CARGA_MASIVA_CSV",
@@ -24,6 +22,11 @@ FormatoExportacion = Literal[
 ]
 
 
+class SchemaBase(BaseModel):
+    model_config = ConfigDict(
+        extra="forbid",
+        str_strip_whitespace=True,
+    )
 
 
 # ---------------------------------------------------------

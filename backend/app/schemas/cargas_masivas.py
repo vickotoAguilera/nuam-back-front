@@ -11,8 +11,6 @@ from pydantic import (
     model_validator,
 )
 
-from .common import SchemaBase, validar_fecha_con_zona_horaria, normalizar_correo
-
 
 # Límites de presentación.
 MAX_FILAS_PREVISUALIZACION = 20
@@ -33,6 +31,11 @@ EstadoCarga = Literal[
 
 
 # Configuración común de los schemas.
+class SchemaBase(BaseModel):
+    model_config = ConfigDict(
+        extra="forbid",
+        str_strip_whitespace=True,
+    )
 
 
 # Validación reutilizable del nombre del archivo.

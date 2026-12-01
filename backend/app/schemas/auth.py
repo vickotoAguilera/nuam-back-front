@@ -14,12 +14,14 @@ from pydantic import (
     model_validator,
 )
 
-from .common import SchemaBase, validar_fecha_con_zona_horaria, normalizar_correo
-
 
 TokenType = Literal["bearer"]
 
 
+def normalizar_correo(value):
+    if isinstance(value, str):
+        return value.strip().casefold()
+    return value
 
 
 def validar_fecha_con_zona_horaria(
@@ -33,6 +35,11 @@ def validar_fecha_con_zona_horaria(
     return value
 
 
+class SchemaBase(BaseModel):
+    model_config = ConfigDict(
+        extra="forbid",
+        str_strip_whitespace=True,
+    )
 
 
 # ---------------------------------------------------------
