@@ -11,8 +11,7 @@ from pydantic import (
     field_validator,
 )
 
-from .calculos import FactoresResponse
-
+from .calculos import FactoresCreate, FactoresResponse
 
 # Valores admitidos por el DDL.
 TipoCertificado = Literal["CERT_70", "CERT_44"]
@@ -61,6 +60,20 @@ class CalificacionCreate(SchemaBase):
 
     evento_id: UUID
     tipo_certificado: TipoCertificado
+
+
+
+class CalificacionManualCreate(SchemaBase):
+    """
+    Contrato para registrar manualmente una calificación tributaria.
+
+    Los datos de corredora, usuario, origen y estado son determinados
+    exclusivamente por el backend.
+    """
+
+    evento_id: UUID
+    tipo_certificado: TipoCertificado
+    factores: FactoresCreate
 
 
 # ---------------------------------------------------------
